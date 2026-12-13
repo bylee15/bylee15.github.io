@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPSS와 파이썬, 같은 자료인데 왜 숫자가 다를까 · 검증 노트</title>
+<meta name="description" content="LLM이 짜 준 파이썬 코드와 SPSS 결과가 다를 때 먼저 확인할 세 가지: 제곱합 유형, 결측치 처리, 등분산 가정.">
+<link rel="canonical" href="https://bylee15.github.io/notes/001-spss-vs-python.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="이병주 · 관광 AI 검증 연구">
+<meta property="og:title" content="SPSS와 파이썬, 같은 자료인데 왜 숫자가 다를까 · 검증 노트">
+<meta property="og:description" content="LLM이 짜 준 파이썬 코드와 SPSS 결과가 다를 때 먼저 확인할 세 가지: 제곱합 유형, 결측치 처리, 등분산 가정.">
+<meta property="og:url" content="https://bylee15.github.io/notes/001-spss-vs-python.html">
+<meta property="og:image" content="https://bylee15.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPSS와 파이썬, 같은 자료인데 왜 숫자가 다를까 · 검증 노트">
+<meta name="twitter:description" content="LLM이 짜 준 파이썬 코드와 SPSS 결과가 다를 때 먼저 확인할 세 가지: 제곱합 유형, 결측치 처리, 등분산 가정.">
+<meta name="twitter:image" content="https://bylee15.github.io/assets/img/og.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<!-- 머리말 시작: 메뉴를 바꾸려면 모든 페이지의 이 구역을 같은 내용으로 바꾸세요 -->
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" lang="ko" href="../index.html">이병주<small lang="ko">관광 AI 검증 연구</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="../about.html">소개</a></li>
+        <li><a href="../research.html">연구</a></li>
+        <li><a href="../teaching.html">강의</a></li>
+        <li><a href="../notes/index.html" aria-current="page">검증 노트</a></li>
+        <li><a href="../speaking.html">강연·협업</a></li>
+        <li><a href="../en/index.html" lang="en">EN</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm head-cta" href="../speaking.html#contact">문의하기</a>
+  </div>
+</header>
+<!-- 머리말 끝 -->
+<main id="main">
+<article class="article">
+<section class="hero">
+  <div class="wrap text">
+    <p class="eyebrow"><a href="index.html">검증 노트</a> · <span class="num">001</span> · 통계 도구 · <time datetime="2026-12">2026.12</time></p>
+    <h1>SPSS와 파이썬, 같은 자료인데 왜 숫자가 다를까</h1>
+    <p class="q">LLM이 짜 준 파이썬 코드로 분석했더니 SPSS와 숫자가 다릅니다. AI가 계산을 틀린 걸까요?</p>
+
+<h2>질문</h2>
+<p>대학원 수업에서 실제로 나온 질문입니다. 같은 설문 자료를 SPSS로 돌린 결과와, LLM이 짜 준 파이썬 코드로 돌린 결과가 맞지 않았습니다. 어느 쪽을 믿어야 할까요?</p>
+
+<h2>확인한 것</h2>
+<p>차이는 대개 AI의 계산 실력이 아니라 <strong>두 프로그램의 기본 설정</strong>에서 나옵니다. 아무 지시 없이 코드를 받으면 파이썬 라이브러리의 기본값으로 계산되는데, 그 기본값이 SPSS와 다릅니다. 세 곳을 먼저 봅니다.</p>
+<ol>
+  <li><strong>분산분석의 제곱합 유형.</strong> SPSS는 기본으로 Type III(부분) 제곱합을 쓰고, 파이썬 statsmodels의 분산분석은 기본이 Type I(순차) 제곱합입니다. 유형이 다르면 같은 자료에서도 결과표가 달라집니다. 코드를 받을 때 유형을 지정해 달라고 요청합니다(예: <code>typ=3</code>).</li>
+  <li><strong>결측치 처리.</strong> SPSS는 결측치가 있는 행을 통째로 빼고(목록별 삭제) 분석하는 경우가 많습니다. 파이썬 코드는 결측치를 다루는 방식이 코드마다 다릅니다. 분석 전에 <code>dropna()</code>로 결측 행을 지우라고 지시하고, 분석에 쓰인 사례 수가 SPSS와 같은지부터 봅니다.</li>
+  <li><strong>t-검정의 등분산 가정.</strong> 등분산을 가정한 결과와 가정하지 않은 결과 가운데 무엇을 보여 주는지가 도구마다 다를 수 있습니다. Levene 검정으로 등분산성을 먼저 확인하고, 그 결과에 맞는 옵션(<code>equal_var</code>)을 코드에 적게 합니다.</li>
+</ol>
+<p>도구 선택도 도움이 됩니다. <strong>pingouin</strong>은 분산분석·t-검정·상관분석 결과를 효과크기, 자유도, 신뢰구간과 함께 SPSS와 비슷한 표로 보여 주는 통계 라이브러리입니다. <strong>statsmodels</strong>는 회귀분석과 일반화 선형모형, 분산분석에 쓰며, SPSS의 모수 추정치 표와 비슷한 요약을 냅니다.</p>
+
+<h2>결론</h2>
+<p>숫자가 다를 때 먼저 의심할 것은 AI의 계산이 아니라 <strong>설정</strong>입니다. 그렇다고 설정을 맞추라고 한 줄 덧붙이면 끝나는 것도 아닙니다. 설정을 지정해 다시 돌린 뒤, 사례 수부터 통계량까지 SPSS 표와 한 칸씩 대조합니다. 일치하면 쓰고, 일치하지 않으면 다음 설정을 의심합니다. AI가 코드를 쓰고, 사람이 출력으로 검증하는 순서입니다.</p>
+
+<h2>출처</h2>
+<ul>
+  <li>이병주, 2026년 1학기 대학원 강의 질의응답 정리 자료 「SPSS와 파이썬 LLM 결과 불일치: 원인과 해결책」(수업 자료, 비공개).</li>
+  <li>함수 이름과 기본값은 라이브러리 버전에 따라 바뀔 수 있습니다. 쓰는 버전의 공식 문서(statsmodels, SciPy, pingouin)에서 다시 확인하세요.</li>
+</ul>
+
+  </div>
+</section>
+</article>
+</main>
+<aside class="next" aria-label="다음에 볼 것">
+  <div class="wrap"><p class="eyebrow">다음에 볼 것</p><a href="../speaking.html">강연·협업: 주제와 형식 &rarr;</a></div>
+</aside>
+<!-- 꼬리말 시작 -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-row">
+      <ul class="foot-links">
+        <li><a href="https://scholar.google.com/citations?user=efhtAL8AAAAJ&amp;hl=ko">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0009-0003-3838-4345">ORCID</a></li>
+        <li><a href="https://www.linkedin.com/in/%EB%B3%91%EC%A3%BC-%EC%9D%B4-6951332b5">LinkedIn</a></li>
+        <li><a href="https://blog.naver.com/bylee15">네이버 블로그</a></li>
+        <li><a href="../resources.html">무료 자료</a></li>
+      </ul>
+      <button type="button" class="theme-btn" data-theme-toggle>어두운 화면</button>
+    </div>
+    <p style="margin:16px 0 0">이메일 <a href="mailto:bylee@khu.ac.kr">bylee@khu.ac.kr</a></p>
+    <p style="margin:4px 0 0">© 2026 이병주. 모든 권리 보유.</p>
+  </div>
+</footer>
+<!-- 꼬리말 끝 -->
+<div class="cta-bar"><a class="btn btn-primary" href="../speaking.html#contact">문의하기</a></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

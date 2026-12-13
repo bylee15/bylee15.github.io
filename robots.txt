@@ -1,0 +1,6 @@
+# 사이트 주소(USERNAME)를 본인 GitHub 사용자 이름으로 바꾸세요
+User-agent: *
+Allow: /
+Disallow: /notes/_template.html
+
+Sitemap: https://bylee15.github.io/sitemap.xml
