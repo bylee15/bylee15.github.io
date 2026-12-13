@@ -26,24 +26,27 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <!-- 머리말 시작: 메뉴를 바꾸려면 모든 페이지의 이 구역을 같은 내용으로 바꾸세요 -->
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" lang="ko" href="index.html">이병주<small lang="ko">관광 AI 검증 연구</small></a>
-    <nav class="nav" aria-label="주 메뉴">
+    <a class="brand" href="index.html">이병주<small>관광 AI 검증 연구</small></a>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
       <ul>
         <li><a href="about.html">소개</a></li>
         <li><a href="research.html">연구</a></li>
         <li><a href="teaching.html">강의</a></li>
         <li><a href="notes/index.html">검증 노트</a></li>
         <li><a href="speaking.html" aria-current="page">강연·협업</a></li>
-        <li><a href="en/index.html" lang="en">EN</a></li>
       </ul>
     </nav>
+    <div class="head-tools">
+      <a class="head-lang" href="en/index.html" lang="en" hreflang="en" title="English">EN</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span><span class="sr-only">메뉴</span></button>
+    </div>
     <a class="btn btn-primary btn-sm head-cta" href="speaking.html#contact">문의하기</a>
   </div>
 </header>
@@ -63,7 +66,7 @@
     <div class="grid grid-3">
       <div class="card"><span class="axis-n">주제 ①</span><h3>AI로 연구를 설계하고 검증하는 법</h3><p class="muted">대학원·학회</p><p style="margin:0">AI와 대화하며 연구 질문을 좁히고, AI가 내놓은 인용과 숫자를 원문과 출력으로 확인하는 절차.</p></div>
       <div class="card"><span class="axis-n">주제 ②</span><h3>AI를 동료로 쓰는 관광 실무</h3><p class="muted">협회·공공기관·기업 직원</p><p style="margin:0">여러 AI 도구를 직접 써 보고, 내 업무에 맡길 일과 사람이 확인할 일을 나누는 실습.</p></div>
-      <div class="card"><span class="axis-n">주제 ③</span><h3>AI 결과는 왜 검증해야 하는가</h3><p class="muted">일반·언론</p><p style="margin:0">같은 후기에 AI 두 개가 다른 판정을 내리는 장면에서 출발해, AI 결과를 읽는 기준을 이야기합니다.</p></div>
+      <div class="card"><span class="axis-n">주제 ③</span><h3>AI 결과는 왜 검증해야 하는가</h3><p class="muted">일반·언론</p><p style="margin:0">같은 후기에 대해 두 AI 모델이 서로 다른 결과를 제시하는 장면에서 출발해, AI 결과를 읽는 기준을 이야기합니다.</p></div>
     </div>
   </div>
 </section>
@@ -84,11 +87,35 @@
   </div>
 </section>
 
+<section aria-labelledby="h-fit">
+  <div class="wrap">
+    <h2 id="h-fit">대상별 추천 프로그램</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">대상</th><th scope="col">추천 주제</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">대학원·학회</th><td>주제 ① AI로 연구를 설계하고 검증하는 법</td></tr>
+          <tr><th scope="row">기관·기업 직원</th><td>주제 ② AI를 동료로 쓰는 관광 실무</td></tr>
+          <tr><th scope="row">일반·언론</th><td>주제 ③ AI 결과는 왜 검증해야 하는가</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="facts text" style="margin-top:24px">
+      <dt>진행 방식</dt>
+      <dd>온라인·오프라인 모두 가능합니다.</dd>
+      <dt>실습 환경</dt>
+      <dd>참가자 노트북과 인터넷 연결이 필요합니다. 생성형 AI 서비스는 무료 계정으로도 진행할 수 있습니다.</dd>
+      <dt>회신</dt>
+      <dd>보통 3영업일 안에 답장드립니다.</dd>
+    </dl>
+  </div>
+</section>
+
 <section aria-labelledby="h-past">
   <div class="wrap text">
     <h2 id="h-past">지난 강연</h2>
     <ol class="tl">
-      <li><span class="tl-when">2026.11</span><h3>AI, 오늘부터 내 동료</h3><p>한국카지노업관광협회 ·협회 직원 대상 AI 실무 특강</p></li>
+      <li><span class="tl-when">2026.11</span><h3>AI, 오늘부터 내 동료</h3><p>한국카지노업관광협회 · 협회 직원 대상 AI 실무 특강</p></li>
       <li><span class="tl-when">2026.10</span><h3>AI와 함께 논문의 첫걸음을 떼다</h3><p>경희대학교 대학원생 대상 3회 과정 특강</p></li>
       <li><span class="tl-when">2026.07</span><h3>생성형 AI 기반 사회과학 양적·질적 연구방법론 특강</h3><p>경희대학교 학술단체협의회 · 2일 8시간</p></li>
       <li><span class="tl-when">2026 1학기</span><h3>AI 방법론 특강</h3><p>경희대학교 컨벤션전시경영학과 대학원 「전시빅데이터응용실무론」 초청 특강</p></li>
@@ -97,15 +124,40 @@
       <li><span class="tl-when">2022.12</span><h3>관광 서비스산업과 빅데이터</h3><p>한국카지노업관광협회</p></li>
       <li><span class="tl-when">2021.08</span><h3>빅데이터 실무자 양성과정</h3><p>동아대학교</p></li>
     </ol>
-    <p class="small muted" style="margin-top:16px">특강 자료·계획서·이력서로 확인했습니다. <span class="src-wrap"><button type="button" class="src" aria-expanded="false" aria-controls="src-talks">✓ 출처</button><span class="pop" id="src-talks" role="note" hidden><p class="pop-h">강연 이력 출처</p><p>이력서(2021·2022), 특강 계획서·실라버스·발표 자료(2023~2026).</p></span></span></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-bio">
+  <div class="wrap text">
+    <h2 id="h-bio">강연자 약력</h2>
+    <p>이병주. 관광학 박사(경희대학교, 2022). 관광 데이터와 인공지능을 연구하는 관광학자로, AI가 만든 측정과 판단의 신뢰성을 검증합니다. 경희대학교 스마트관광원 대학원을 비롯해 5개 대학에서 강의했고, 여행업계 실무 경력이 10년 이상입니다. 2026년 관광 AI 서비스 평가 설계를 다루는 국가 R&amp;D 과제에 참여했습니다.</p>
+    <p><a class="btn btn-ghost btn-sm" href="cv.html">CV 보기</a></p>
   </div>
 </section>
 
 <section id="contact" aria-labelledby="h-contact">
   <div class="wrap">
     <h2 id="h-contact">문의</h2>
-    <p class="text">강연, 연구 협업, 기타 문의를 남겨 주세요. 메일로 직접 보내셔도 됩니다: <a href="mailto:bylee@khu.ac.kr">bylee@khu.ac.kr</a></p>
-    <!-- Formspree 폼 ID: YOUR_FORM_ID 를 본인 ID(8자리)로 바꾸세요 -->
+    <p class="text">강연, 연구 협업, 기타 문의는 이메일로 보내 주세요. 보통 3영업일 안에 답장드립니다.</p>
+    <div class="mailbox">
+      <p class="mail-addr">bylee@khu.ac.kr</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="mailto:bylee@khu.ac.kr?subject=%5B%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%5D%20%EA%B0%95%EC%97%B0%C2%B7%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98">메일 보내기</a>
+        <button type="button" class="btn btn-ghost" data-copy="bylee@khu.ac.kr" data-msg="copy-msg-contact">주소 복사</button>
+      </div>
+      <p class="copy-msg" id="copy-msg-contact" role="status" aria-live="polite"></p>
+      <div class="mail-tips">
+        <p style="margin:0">메일에 적어 주시면 빨리 답할 수 있습니다:</p>
+        <ul>
+          <li>희망 일자</li>
+          <li>대상과 예상 인원</li>
+          <li>장소(온라인/오프라인)</li>
+          <li>희망 시간</li>
+          <li>요청 사항</li>
+        </ul>
+      </div>
+    </div>
+    <!-- [보관] Formspree 문의 폼. 지금은 쓰지 않습니다. 되살리는 법은 배포 안내서 5단계를 보세요.
     <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-form
           data-ok-msg="보냈습니다. 확인 후 답장 드리겠습니다.">
       <input type="hidden" name="_subject" value="[홈페이지] 강연·협업 문의">
@@ -124,6 +176,7 @@
       <div><button class="btn btn-primary" type="submit">문의 보내기</button></div>
       <p class="form-msg" role="status" tabindex="-1" hidden></p>
     </form>
+    [보관 끝] -->
   </div>
 </section>
 </main>

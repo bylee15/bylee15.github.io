@@ -26,24 +26,27 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <!-- 머리말 시작: 메뉴를 바꾸려면 모든 페이지의 이 구역을 같은 내용으로 바꾸세요 -->
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" lang="ko" href="index.html">이병주<small lang="ko">관광 AI 검증 연구</small></a>
-    <nav class="nav" aria-label="주 메뉴">
+    <a class="brand" href="index.html">이병주<small>관광 AI 검증 연구</small></a>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
       <ul>
         <li><a href="about.html">소개</a></li>
         <li><a href="research.html">연구</a></li>
         <li><a href="teaching.html" aria-current="page">강의</a></li>
         <li><a href="notes/index.html">검증 노트</a></li>
         <li><a href="speaking.html">강연·협업</a></li>
-        <li><a href="en/index.html" lang="en">EN</a></li>
       </ul>
     </nav>
+    <div class="head-tools">
+      <a class="head-lang" href="en/index.html" lang="en" hreflang="en" title="English">EN</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span><span class="sr-only">메뉴</span></button>
+    </div>
     <a class="btn btn-primary btn-sm head-cta" href="speaking.html#contact">문의하기</a>
   </div>
 </header>
@@ -53,7 +56,7 @@
   <div class="wrap text">
     <p class="eyebrow">강의</p>
     <h1>AI가 쓰고, 사람이 검증한다</h1>
-    <p class="lede">통계나 코딩을 해 본 적 없는 대학원생도 AI의 도움으로 분석합니다. 대신 AI가 내놓은 숫자와 인용은 반드시 출력과 원문으로 확인합니다. <span class="src-wrap"><button type="button" class="src" aria-expanded="false" aria-controls="src-philo">✓ 출처</button><span class="pop" id="src-philo" role="note" hidden><p class="pop-h">강의 철학의 근거</p><p>2026-2 「스마트관광데이터애널리틱스2」 강의계획서: AI가 제시한 인용과 이론의 실재 여부를 원문으로 교차 검증.</p><p>같은 과목 3주차 자료: “AI가 지어낸 인용을 확인 없이 쓰면 그것이 위조다.”</p></span></span></p>
+    <p class="lede">통계나 코딩을 해 본 적 없는 대학원생도 AI의 도움으로 분석합니다. 대신 AI가 내놓은 숫자와 인용은 반드시 출력과 원문으로 확인합니다.</p>
   </div>
 </section>
 
@@ -81,14 +84,14 @@
       <div class="card"><p class="eyebrow">세명대학교 항공서비스학과 · 대학원</p><h3>연구조사방법론 · 항공학통계연구</h3><p class="muted num" style="margin:0 0 8px">2024-2 · 2025-1 · 2025-2</p><p style="margin:0">대학원 연구방법과 통계 분석.</p></div>
       <div class="card"><p class="eyebrow">동서울대학교 스마트융합경영과</p><h3>조직문화관리론</h3><p class="muted num" style="margin:0 0 8px">2026-2</p><p style="margin:0">조직문화 진단과 조직 활성화 방안.</p></div>
     </div>
-    <p class="small muted" style="margin-top:16px">이전 경력: 우석대학교 항공관광학과 겸임조교수(2022.03~2023.02), 동서울대학교 호텔관광경영학과 겸임조교수(2020.04~2021.02). <span class="src-wrap"><button type="button" class="src" aria-expanded="false" aria-controls="src-courses">✓ 출처</button><span class="pop" id="src-courses" role="note" hidden><p class="pop-h">과목 출처</p><p>각 학기 강의계획서(경희대·한국외대·동서울대), 세명대 재임용 신청서와 학기 폴더, 이력서(겸임 경력).</p></span></span></p>
+    <p class="small muted" style="margin-top:16px">이전 경력: 우석대학교 항공관광학과 겸임조교수(2022.03~2023.02), 동서울대학교 호텔관광경영학과 겸임조교수(2020.04~2021.02).</p>
   </div>
 </section>
 
 <section aria-labelledby="h-cite">
   <div class="wrap text">
     <h2 id="h-cite">가짜 인용을 거르는 3단계</h2>
-    <p>AI가 알려 준 문헌은 세 단계를 모두 통과해야 논문에 씁니다. <span class="src-wrap"><button type="button" class="src" aria-expanded="false" aria-controls="src-3step">✓ 출처</button><span class="pop" id="src-3step" role="note" hidden><p class="pop-h">3단계의 출처</p><p>2026-2 「스마트관광데이터애널리틱스2」 수업 자료: “서지 확인 → 원문 확보 → 주장 방향 일치의 세 단계로 검증”.</p><p>같은 수업의 판정 기록에는 “서지 확인·원문 미확보”처럼 어느 단계까지 확인했는지를 문헌마다 남깁니다.</p></span></span></p>
+    <p>AI가 알려 준 문헌은 세 단계를 모두 통과해야 논문에 씁니다.</p>
     <ol class="tl">
       <li><span class="tl-when">1단계</span><h3>서지 확인 — 정말 있는 문헌인가</h3><p>저자·연도·제목·학술지·권호·쪽이 학술 검색과 DOI 조회에서 그대로 나오는지 봅니다.</p></li>
       <li><span class="tl-when">2단계</span><h3>원문 확보 — 직접 열어 봤는가</h3><p>원문을 실제로 열어, AI가 말한 주장이 나오는 쪽을 찾습니다. 원문을 못 구하면 그 문헌에 기대는 문장을 뺍니다.</p></li>

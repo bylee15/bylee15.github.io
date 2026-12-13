@@ -26,24 +26,27 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <!-- 머리말 시작: 메뉴를 바꾸려면 모든 페이지의 이 구역을 같은 내용으로 바꾸세요 -->
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" lang="ko" href="../index.html">이병주<small lang="ko">관광 AI 검증 연구</small></a>
-    <nav class="nav" aria-label="주 메뉴">
+    <a class="brand" href="../index.html">이병주<small>관광 AI 검증 연구</small></a>
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
       <ul>
         <li><a href="../about.html">소개</a></li>
         <li><a href="../research.html">연구</a></li>
         <li><a href="../teaching.html">강의</a></li>
         <li><a href="../notes/index.html" aria-current="page">검증 노트</a></li>
         <li><a href="../speaking.html">강연·협업</a></li>
-        <li><a href="../en/index.html" lang="en">EN</a></li>
       </ul>
     </nav>
+    <div class="head-tools">
+      <a class="head-lang" href="../en/index.html" lang="en" hreflang="en" title="English">EN</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span><span class="sr-only">메뉴</span></button>
+    </div>
     <a class="btn btn-primary btn-sm head-cta" href="../speaking.html#contact">문의하기</a>
   </div>
 </header>

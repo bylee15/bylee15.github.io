@@ -1,5 +1,6 @@
 /* 이병주 개인 홈페이지 — 동작 스크립트
-   1) 테마 전환  2) 출처 팝오버  3) 폼 전송(Formspree / 메일 앱 대체)  4) 모바일 탭 메뉴 위치
+   1) 테마 전환  2) '자세히' 팝오버(첫 화면)  3) 폼 전송(Formspree / 메일 앱 대체, 지금은 폼을 주석으로 보관 중)
+   4) 모바일 메뉴(☰) 여닫기  5) 이메일 주소 복사  6) 인쇄 버튼
    외부 라이브러리를 쓰지 않습니다. */
 (function () {
   'use strict';
@@ -121,8 +122,8 @@
     var subjectEl = form.querySelector('[name="_subject"]');
     var subject = subjectEl ? subjectEl.value : '홈페이지 문의';
 
-    if (action.indexOf('YOUR_FORM_ID') !== -1) {
-      // 폼 ID를 아직 넣지 않았으면 메일 앱으로 대신 보낸다
+    if (!/formspree\.io\/f\/[A-Za-z0-9]+$/.test(action)) {
+      // 폼 ID(영문·숫자)를 아직 넣지 않았으면 메일 앱으로 대신 보낸다
       var href = 'mailto:' + CONTACT_EMAIL +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(fieldText(form));
@@ -147,11 +148,73 @@
       .then(function () { if (btn) btn.disabled = false; });
   });
 
-  /* ---------- 4. 모바일 탭 메뉴: 현재 탭을 보이는 위치로 ---------- */
-  var nav = document.querySelector('.nav');
-  var cur = nav && nav.querySelector('[aria-current="page"]');
-  if (nav && cur && nav.scrollWidth > nav.clientWidth) {
-    var target = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
-    nav.scrollLeft = Math.max(0, target);
+  /* ---------- 4. 모바일 메뉴(☰) ---------- */
+  var head = document.querySelector('.site-head');
+  var menuBtn = head && head.querySelector('.menu-btn');
+  var menuNav = menuBtn && document.getElementById(menuBtn.getAttribute('aria-controls'));
+  function menuOpen() { return !!head && head.classList.contains('menu-open'); }
+  function setMenu(open, returnFocus) {
+    if (!menuBtn || !menuNav) return;
+    head.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      var first = menuNav.querySelector('a');
+      if (first) first.focus();
+    } else if (returnFocus) {
+      menuBtn.focus({ preventScroll: true });
+    }
   }
+  if (menuBtn && menuNav) {
+    menuBtn.addEventListener('click', function () { setMenu(!menuOpen(), true); });
+    menuNav.addEventListener('click', function (e) {
+      if (menuOpen() && e.target.closest && e.target.closest('a')) setMenu(false, true);
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && menuOpen()) { e.preventDefault(); setMenu(false, true); }
+    });
+    document.addEventListener('click', function (e) {
+      if (menuOpen() && !head.contains(e.target)) setMenu(false, false);
+    });
+    window.addEventListener('resize', function () {
+      if (menuOpen() && window.innerWidth >= 900) setMenu(false, false);
+    });
+  }
+
+  /* ---------- 5. 이메일 주소 복사 ---------- */
+  function copyFallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if (!b) return;
+    var text = b.getAttribute('data-copy');
+    var msg = document.getElementById(b.getAttribute('data-msg') || '');
+    var en = b.getAttribute('data-lang') === 'en';
+    function done(ok) {
+      if (!msg) return;
+      msg.textContent = ok ? (en ? 'Copied.' : '복사했습니다') :
+        (en ? 'Could not copy. Please select the address above.' : '복사하지 못했습니다. 위 주소를 직접 선택해 복사해 주세요.');
+      msg.classList.toggle('err', !ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(copyFallback(text)); });
+    } else {
+      done(copyFallback(text));
+    }
+  });
+
+  /* ---------- 6. 인쇄 버튼(이력서) ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-print]');
+    if (b) window.print();
+  });
 })();
